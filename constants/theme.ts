@@ -5,25 +5,73 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const primaryLight = '#0d9488';
+const primaryDark = '#2dd4bf';
+const accentLight = '#f59e0b';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: '#0f172a',
+    textSecondary: '#64748b',
+    background: '#f0fdfa',
+    surface: '#ffffff',
+    tint: primaryLight,
+    primary: primaryLight,
+    primaryLight: '#ccfbf1',
+    accent: accentLight,
+    success: '#059669',
+    successLight: '#d1fae5',
+    border: '#e2e8f0',
+    icon: '#64748b',
+    tabIconDefault: '#94a3b8',
+    tabIconSelected: primaryLight,
+    shadow: '#0f172a',
+    error: '#dc2626',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    text: '#f8fafc',
+    textSecondary: '#94a3b8',
+    background: '#0f172a',
+    surface: '#1e293b',
+    tint: primaryDark,
+    primary: primaryDark,
+    primaryLight: '#134e4a',
+    accent: '#fbbf24',
+    success: '#34d399',
+    successLight: '#064e3b',
+    border: '#334155',
+    icon: '#94a3b8',
+    tabIconDefault: '#64748b',
+    tabIconSelected: primaryDark,
+    shadow: '#000000',
+    error: '#f87171',
+  },
+};
+
+export const Spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 };
+export const Radius = { sm: 10, md: 14, lg: 18, xl: 22, full: 9999 };
+
+export const Shadows = {
+  sm: {
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.06,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  md: {
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  lg: {
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 6,
   },
 };
 

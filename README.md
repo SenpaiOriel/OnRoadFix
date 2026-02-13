@@ -1,6 +1,17 @@
-# Welcome to your Expo app 👋
+# On Road Fix
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native (Expo) app that matches car owners with the nearest available mechanic. Uses **Haversine** for distance, **KNN** for nearest mechanics, **weighted scoring** for job dispatch, and **rule-based pricing**.
+
+## Algorithms
+
+| Feature | Algorithm | Location |
+|--------|-----------|----------|
+| **Location matching** | K-Nearest Neighbors (KNN) + Haversine distance | `lib/locationMatching.ts`, `lib/haversine.ts` |
+| **Job dispatch** | Weighted scoring (Distance 40%, Rating 30%, Response 20%, Availability 10%) | `lib/jobAllocation.ts` |
+| **Pricing** | Rule-based (problem type, distance, night/emergency) | `lib/pricing.ts` |
+| **Rating & trust** | Weighted average rating, low-rating penalty | `lib/ratingTrust.ts` |
+
+MVP flow: request help → nearest mechanic gets request (first-come-first-serve) → track status in My Jobs → open in Maps for navigation.
 
 ## Get started
 
@@ -8,6 +19,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
    ```bash
    npm install
+   npx expo install expo-location
    ```
 
 2. Start the app
@@ -15,6 +27,12 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    ```bash
    npx expo start
    ```
+
+   **If `npx` or `node` is not recognized** (e.g. in PowerShell):
+   - Install [Node.js](https://nodejs.org) and ensure "Add to PATH" is checked. Restart the terminal (or Cursor) after installing.
+   - Or run from the project folder:
+     - **Double-click** `start.bat`, or
+     - In PowerShell: `.\start.ps1` (or `npm run start:win` if `npm` works).
 
 In the output, you'll find options to open the app in a
 
